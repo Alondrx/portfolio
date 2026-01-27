@@ -3,7 +3,13 @@ import './App.css'
 function App() {
   return (
     <div className="App">
-      <h1>Mi Portafolio</h1>
+      <Navbar />
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Education />
+      <Contact />
     </div>
   )
 }
