@@ -1,46 +1,62 @@
-const Skills = () => {
-  const skillCategories = [
-    {
-      title: "Lenguajes de Programación",
-      icon: <Code className="w-6 h-6" />,
-      skills: ["JavaScript", "Python", "Java", "C++", "TypeScript"]
-    },
-    {
-      title: "Frontend",
-      icon: <Code className="w-6 h-6" />,
-      skills: ["React", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"]
-    },
-    {
-      title: "Backend",
-      icon: <Database className="w-6 h-6" />,
-      skills: ["Node.js", "Express", "Django", "REST APIs", "GraphQL"]
-    },
-    {
-      title: "Bases de Datos",
-      icon: <Database className="w-6 h-6" />,
-      skills: ["MySQL", "MongoDB", "PostgreSQL", "Firebase"]
-    },
-    {
-      title: "Herramientas",
-      icon: <Wrench className="w-6 h-6" />,
-      skills: ["Git", "GitHub", "VS Code", "Docker", "Postman"]
-    }
-  ];
+import { Code, Database, Wrench, Globe, Terminal } from 'lucide-react'
 
+const skillCategories = [
+  {
+    title: 'Lenguajes',
+    icon: <Terminal size={18} />,
+    skills: ['JavaScript', 'Python', 'Java', 'TypeScript', 'C++'],
+  },
+  {
+    title: 'Frontend',
+    icon: <Globe size={18} />,
+    skills: ['React', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap'],
+  },
+  {
+    title: 'Backend',
+    icon: <Code size={18} />,
+    skills: ['Node.js', 'Express', 'Django', 'REST APIs', 'GraphQL'],
+  },
+  {
+    title: 'Bases de datos',
+    icon: <Database size={18} />,
+    skills: ['MySQL', 'MongoDB', 'PostgreSQL', 'Firebase'],
+  },
+  {
+    title: 'Herramientas',
+    icon: <Wrench size={18} />,
+    skills: ['Git', 'GitHub', 'Docker', 'VS Code', 'Postman'],
+  },
+]
+
+const Skills = () => {
   return (
-    <section id="habilidades" className="py-20 px-4 bg-gray-50">
+    <section id="habilidades" className="py-24 px-6" style={{ background: '#0a0a0f' }}>
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">Habilidades</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, index) => (
-            <div key={index} className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition">
-              <div className="flex items-center mb-4 text-blue-600">
-                {category.icon}
-                <h3 className="text-xl font-semibold ml-2">{category.title}</h3>
+        <p className="text-violet-400 text-sm tracking-widest uppercase mb-2">Lo que sé hacer</p>
+        <h2 className="text-4xl font-bold text-white mb-12" style={{ fontFamily: 'Syne, sans-serif' }}>
+          Habilidades
+        </h2>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {skillCategories.map((cat) => (
+            <div
+              key={cat.title}
+              className="p-6 rounded-xl border border-white/10 hover:border-violet-500/40 transition-colors duration-300"
+              style={{ background: '#13131f' }}
+            >
+              <div className="flex items-center gap-2 text-violet-400 mb-4">
+                {cat.icon}
+                <span className="font-semibold text-white text-sm" style={{ fontFamily: 'Syne, sans-serif' }}>
+                  {cat.title}
+                </span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, i) => (
-                  <span key={i} className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="text-xs px-3 py-1 rounded-full text-violet-300 border border-violet-500/30"
+                    style={{ background: '#1e1040' }}
+                  >
                     {skill}
                   </span>
                 ))}
@@ -50,5 +66,7 @@ const Skills = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
+
+export default Skills
